@@ -1,0 +1,18 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  todoapp:
+    build: .
+    container_name: nexus_todo_v5
+    restart: unless-stopped
+    ports:
+      - "3090:3090"
+    environment:
+      - PORT=3090
+      - DB_PATH=/app/data/app.db
+    volumes:
+      - todoapp_data:/app/data
+
+volumes:
+  todoapp_data:

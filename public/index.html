@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus Notes & Todos</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="toast-container"></div>
+
+  <!-- AUTH PORTAL -->
+  <div id="auth-view" class="view active">
+    <div class="glass-panel auth-panel">
+      <div class="cube-animation">
+        <div class="cube">
+          <div class="face front"></div>
+          <div class="face back"></div>
+          <div class="face right"></div>
+          <div class="face left"></div>
+          <div class="face top"></div>
+          <div class="face bottom"></div>
+        </div>
+      </div>
+      <h1 id="auth-title">Welcome Back</h1>
+      <p id="auth-subtitle">Welcome to your secure portal.</p>
+      
+      <form id="auth-form">
+        <div class="input-group">
+          <input type="text" id="username" required autocomplete="off" placeholder=" ">
+          <label for="username">Username</label>
+        </div>
+        <div class="input-group">
+          <input type="password" id="password" required placeholder=" ">
+          <label for="password">Password</label>
+        </div>
+        
+        <button type="submit" id="auth-submit-btn" class="glow-btn">Login</button>
+      </form>
+      
+      <div class="toggle-auth">
+        <span id="toggle-auth-text">Don't have an account? <a href="#" id="toggle-auth-btn">Register here</a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP DESKTOP -->
+  <div id="app-view" class="view">
+    <nav class="glass-nav">
+      <div class="brand">Nexus</div>
+      <div class="user-info">
+        <span id="display-username"></span>
+        <span id="display-role" class="badge"></span>
+      </div>
+      <button id="logout-btn" class="ghost-btn">Logout</button>
+    </nav>
+    
+    <main class="dashboard">
+      
+      <!-- USER MODE -->
+      <section id="user-dashboard" class="dashboard-section active">
+        <div class="grid-layout">
+          <!-- Todos Column -->
+          <div class="glass-panel list-panel">
+            <h2>Your Todos</h2>
+            <form id="add-todo-form" class="add-form">
+              <input type="text" id="new-todo" placeholder="What needs to be done?" required>
+              <button type="submit">+</button>
+            </form>
+            <ul id="todo-list" class="items-list">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+          
+          <!-- Notes Column -->
+          <div class="glass-panel list-panel">
+            <h2>Your Notes</h2>
+            <form id="add-note-form" class="add-form">
+              <textarea id="new-note" placeholder="Jot something down..." required></textarea>
+              <button type="submit">Add</button>
+            </form>
+            <div id="notes-list" class="items-list grid-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMIN MODE -->
+      <section id="admin-dashboard" class="dashboard-section hidden">
+        <div class="glass-panel admin-panel">
+          <h2>Admin Control Center</h2>
+          
+          <div class="tabs">
+            <button class="tab-btn active" data-target="admin-users">Users</button>
+            <button class="tab-btn" data-target="admin-system">System Data</button>
+          </div>
+          
+          <div id="admin-users" class="tab-content active">
+            <div class="admin-create-user">
+              <h3>Create User</h3>
+              <form id="admin-create-user-form" class="inline-form">
+                <input type="text" id="admin-new-username" placeholder="Username" required>
+                <input type="password" id="admin-new-password" placeholder="Password" required>
+                <select id="admin-new-role">
+                  <option value="user">User</option>
+                  <option value="admin">Admin</option>
+                </select>
+                <button type="submit" class="glow-btn small">Create</button>
+              </form>
+            </div>
+            
+            <h3>Manage Users</h3>
+            <table class="glass-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Username</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-list">
+                <!-- Data here -->
+              </tbody>
+            </table>
+          </div>
+          
+          <div id="admin-system" class="tab-content">
+            <h3>Global System Data</h3>
+            <div class="grid-layout">
+              <div class="data-col">
+                <h4>All Todos</h4>
+                <ul id="admin-all-todos" class="items-list"></ul>
+              </div>
+              <div class="data-col">
+                <h4>All Notes</h4>
+                <ul id="admin-all-notes" class="items-list"></ul>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+      
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
